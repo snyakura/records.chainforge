@@ -1,0 +1,162 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-outfit: 'Outfit', sans-serif;
+  --font-space-mono: 'Space Mono', monospace;
+
+  /* Light Theme Variables */
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --card: rgba(255, 255, 255, 0.9);
+  --card-foreground: #1e293b;
+  --popover: #ffffff;
+  --border: #e2e8f0;
+  --input: #f1f5f9;
+  --ring: #0ea5e9;
+  --primary: #0ea5e9;
+  --primary-glow: rgba(14, 165, 233, 0.25);
+  
+  --dp2p-color: #0284c7;
+  --crypto-color: #7c3aed;
+  --ecocash-color: #059669;
+  --innbucks-color: #d97706;
+  --cash-color: #dc2626;
+}
+
+/* Default Dark Theme applied to root (or when .dark is present) */
+:root, .dark {
+  /* Dark Theme Variables */
+  --background: #030712;
+  --foreground: #f9fafb;
+  --card: rgba(17, 24, 39, 0.65);
+  --card-foreground: #f3f4f6;
+  --popover: #0b0f19;
+  --border: rgba(255, 255, 255, 0.08);
+  --input: rgba(31, 41, 55, 0.5);
+  --ring: #00f0ff;
+  --primary: #00f0ff;
+  --primary-glow: rgba(0, 240, 255, 0.3);
+  
+  --dp2p-color: #00f0ff;
+  --crypto-color: #bd00ff;
+  --ecocash-color: #39ff14;
+  --innbucks-color: #ff9000;
+  --cash-color: #ff3131;
+}
+
+/* Force light mode variables if .light class exists */
+.light {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --card: rgba(255, 255, 255, 0.9);
+  --card-foreground: #1e293b;
+  --popover: #ffffff;
+  --border: #e2e8f0;
+  --input: #f1f5f9;
+  --ring: #0ea5e9;
+  --primary: #0ea5e9;
+  --primary-glow: rgba(14, 165, 233, 0.25);
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-outfit), sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Glassmorphism Styles */
+.glass-panel {
+  background: var(--card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+.glass-panel-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.glass-panel-hover:hover {
+  border-color: rgba(var(--primary), 0.4);
+  box-shadow: 0 0 20px var(--primary-glow);
+  transform: translateY(-2px);
+}
+
+/* Cyber Neon Borders and Text glows */
+.neon-text-cyan {
+  text-shadow: 0 0 10px rgba(0, 240, 255, 0.5), 0 0 20px rgba(0, 240, 255, 0.2);
+}
+
+.neon-text-purple {
+  text-shadow: 0 0 10px rgba(189, 0, 255, 0.5), 0 0 20px rgba(189, 0, 255, 0.2);
+}
+
+.neon-text-green {
+  text-shadow: 0 0 10px rgba(57, 255, 20, 0.5), 0 0 20px rgba(57, 255, 20, 0.2);
+}
+
+.neon-border-cyan {
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.25);
+  border-color: rgba(0, 240, 255, 0.4);
+}
+
+.neon-border-purple {
+  box-shadow: 0 0 15px rgba(189, 0, 255, 0.25);
+  border-color: rgba(189, 0, 255, 0.4);
+}
+
+/* Custom Scrollbar for Dark futuristic UI */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(3, 7, 18, 0.6);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+  box-shadow: 0 0 8px var(--primary-glow);
+}
+
+/* Cybernetic Grid Overlay */
+.cyber-grid {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+}
+
+.dark .cyber-grid {
+  background-image: 
+    linear-gradient(to right, rgba(0, 240, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 240, 255, 0.02) 1px, transparent 1px);
+}
+
+/* Neon glow particles or backgrounds */
+.radial-glow-cyan {
+  background: radial-gradient(circle, rgba(0, 240, 255, 0.15) 0%, rgba(3, 7, 18, 0) 70%);
+}
+
+.radial-glow-purple {
+  background: radial-gradient(circle, rgba(189, 0, 255, 0.12) 0%, rgba(3, 7, 18, 0) 70%);
+}
+
+/* Glow lines */
+.glow-line-horizontal {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--primary), transparent);
+  box-shadow: 0 0 8px var(--primary-glow);
+}
